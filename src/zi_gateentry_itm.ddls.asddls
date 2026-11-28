@@ -16,7 +16,7 @@ define view entity ZI_GATEENTRY_ITM
   key    zid,
   key    ebeln        as Ebeln,
   key    ebelp        as Ebelp,
-         zgate        as Zgate,
+         zgate        as Zgate, 
 
          vend         as Vend,
          name         as Name,

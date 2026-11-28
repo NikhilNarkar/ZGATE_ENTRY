@@ -2,6 +2,8 @@ CLASS zbp_i_gateentry_hdr DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zi_ga
 PUBLIC SECTION.
     CLASS-DATA mapped_material_document TYPE RESPONSE FOR MAPPED i_materialdocumenttp.
     CLASS-DATA mapped_journalentrytp TYPE RESPONSE FOR MAPPED ZI_GATEENTRY_hdr.
+protected section.
+private section.
 ENDCLASS.
 
 

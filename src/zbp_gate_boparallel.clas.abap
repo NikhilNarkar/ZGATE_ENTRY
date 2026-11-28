@@ -69,10 +69,10 @@ CLASS ZBP_GATE_BOPARALLEL IMPLEMENTATION.
                    purchaseorder       = item-ebeln
                    purchaseorderitem   = item-ebelp
                    goodsmovementrefdoctype  = 'B'
-                   yy1_gatein_mmi     = item-gatein
-                   yy1_deliverynote_mmi = item-delivery
-                   yy1_headertext_mmi   = item-hdrtext
-                   yy1_billoflanding_mmi = item-billlad
+*                   yy1_gatein_mmi     = item-gatein
+*                   yy1_deliverynote_mmi = item-delivery
+*                   yy1_headertext_mmi   = item-hdrtext
+*                   yy1_billoflanding_mmi = item-billlad
                    %control            = VALUE #(
                                            material            = if_abap_behv=>mk-on
                                            plant               = if_abap_behv=>mk-on
@@ -83,10 +83,10 @@ CLASS ZBP_GATE_BOPARALLEL IMPLEMENTATION.
                                            purchaseorder       = if_abap_behv=>mk-on
                                            purchaseorderitem   = if_abap_behv=>mk-on
                                            goodsmovementrefdoctype = if_abap_behv=>mk-on
-                                           yy1_gatein_mmi     = if_abap_behv=>mk-on
-                                           yy1_deliverynote_mmi = if_abap_behv=>mk-on
-                                           yy1_headertext_mmi   = if_abap_behv=>mk-on
-                                           yy1_billoflanding_mmi = if_abap_behv=>mk-on
+*                                           yy1_gatein_mmi     = if_abap_behv=>mk-on
+*                                           yy1_deliverynote_mmi = if_abap_behv=>mk-on
+*                                           yy1_headertext_mmi   = if_abap_behv=>mk-on
+*                                           yy1_billoflanding_mmi = if_abap_behv=>mk-on
                                          )
                  ) )
     ) TO it_grn.

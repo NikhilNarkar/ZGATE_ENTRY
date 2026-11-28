@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for Returns'
+define service ZSD_RETURN_LOG {
+  expose ZC_RETURN_LOG_REPORT as ReturnLog;
+}

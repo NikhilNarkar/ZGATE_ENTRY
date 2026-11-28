@@ -8,27 +8,27 @@
   "generalInformation": {
     "appType": "ui5",
     "catalogId": "SAP_TC_UI5_REPO_UIAD",
-    "targetMappingTitle": "Gate Out"
+    "targetMappingTitle": "Gate Entry For Sales (Loading)"
   },
   "ui5AppDetails": {
     "appId": "zmmgateout"
   },
   "navigation": {
-    "targetMappingId": "UI5R_4C1B4E28A9FFA481CD6AA58448AA0907BD2545E5_TM",
+    "targetMappingId": "ZMM_GATEOUT_UI5R_TM",
     "semanticObject": "zmm_gateout",
-    "action": "display",
+    "action": "Display",
     "desktop": true,
     "tablet": true,
     "phone": true
   },
   "tiles": [
     {
-      "id": "UI5R_4C1B4E28A9FFA481CD6AA58448AA0907BD2545E5_AL",
+      "id": "ZMM_GATEOUT_UI5R_AL",
       "tileType": "static",
       "isDefault": true,
       "standard": {
-        "title": "Gate Out",
-        "icon": "sap-icon://shipping-status"
+        "title": "Gate Entry For Sales (Loading)",
+        "icon": "sap-icon://journey-arrive"
       }
     }
   ]

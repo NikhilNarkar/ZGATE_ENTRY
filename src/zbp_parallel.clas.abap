@@ -43,8 +43,8 @@ TRY.
 *     returncode        =
 *     returned_quantity =
 
-    CATCH cx_nr_object_not_found.
-    CATCH cx_number_ranges.
+    CATCH cx_nr_object_not_found.  ##NO_HANDLER
+    CATCH cx_number_ranges. ##NO_HANDLER
   ENDTRY.
   if nr_number is nOT iNITIAL.
 *    select single *

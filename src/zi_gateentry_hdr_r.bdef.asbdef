@@ -1,36 +1,170 @@
+//managed implementation in class zbp_i_gateentry_hdr_r unique;
+//strict ( 2 );
+//with draft;
+//
+//define behavior for ZI_GATEENTRY_hdr_R
+//persistent table ztgate_hdr_r
+//draft table ztgate_hdr_r_dr
+//lock master
+//total etag CreatedBy
+//authorization master ( instance )
+//with additional save   // <--- ADDED: Tells RAP to trigger the save_modified method for our log table
+//{
+//  create ( authorization : global );
+//  update;
+//  delete;
+//  field ( numbering : managed, readonly ) zid;
+//  field ( readonly ) Zgate, gateindt, Gateinout, Gateoutout;
+//
+//  draft action Edit;
+//  draft action Activate optimized;
+//  draft action Discard;
+//  draft action Resume;
+//  draft determine action Prepare
+//  {
+//    determination setClockOut;
+//  }
+//
+//  determination setDefaults1 on modify { create; }
+//  determination setClockIn on modify { create; }
+//  determination setClockOut on save { create; update; }
+//
+//  validation ValidateStorageLocation on save { field Type; create; update; }
+//
+//  association _ADV_itemR { create; }
+
+//managed implementation in class zbp_i_gateentry_hdr_r unique;
+//strict ( 2 );
+//with draft;
+//
+//define behavior for ZI_GATEENTRY_hdr_R
+//persistent table ztgate_hdr_r
+//draft table ztgate_hdr_r_dr
+//lock master
+//total etag CreatedBy
+//authorization master ( instance )
+//with additional save
+//{
+//  create ( authorization : global );
+//  update;
+//  delete;
+//  field ( numbering : managed, readonly ) zid;
+//
+//  // Gate Entry No: user picks it via F4 on create, locked afterwards
+//  field ( mandatory : create, readonly : update ) Zgate;
+//
+//  // Filled from the Gate Entry app -> greyed out
+//  field ( readonly ) Plant, Vehno, Oname, Drvlicen,
+//                     Gateindt, Gateinout, Gateoutdt, Gateoutout;
+//
+//  draft action Edit;
+//  draft action Activate optimized;
+//  draft action Discard;
+//  draft action Resume;
+//  draft determine action Prepare
+//  {
+//    validation ValidateStorageLocation;
+//    validation ValidateGateEntry;
+//  }
+//
+//  // REMOVED: setDefaults1 (number range), setClockIn, setClockOut
+//  determination fillFromGateEntry on modify { field Zgate; }
+//
+//  validation ValidateStorageLocation on save { field Type; create; update; }
+//  validation ValidateGateEntry on save { field Zgate; create; }
+//
+//  association _ADV_itemR { create; }
+//
+//  side effects
+//  {
+//    field Zgate affects field Plant, field Vehno, field Oname, field Drvlicen,
+//                        field Gateindt, field Gateinout, field Gateoutdt, field Gateoutout,
+//                        entity _ADV_itemR;
+//  }
+//
+//
+//  mapping for ztgate_hdr_r
+//  {
+//    zid        = zid;
+//    zgate       = zgate;
+//    plant       = plant;
+//    gateindt    = gateindt;
+//    gateinout   = gateinout;
+//    gateoutdt   = gateoutdt;
+//    gateoutout  = gateoutout;
+//    vehno       = vehno;
+//    oname       = oname;
+//    drvlicen    = drvlicen;
+//    remark      = remark;
+//    bill        = bill;
+//    tare        = tare;
+//    gross       = gross;
+//    net         = net;
+//    pack        = pack;
+//    chk         = chk;
+//    trans       = trans;
+//    createdby  = created_by;
+//    gjahr       = gjahr;
+//    bukrs       = bukrs;
+//    Type        = type;
+//  }
+//
+//}
+
+
 managed implementation in class zbp_i_gateentry_hdr_r unique;
 strict ( 2 );
 with draft;
-
-define behavior for ZI_GATEENTRY_hdr_R //alias <alias_name>
+define behavior for ZI_GATEENTRY_hdr_R
 persistent table ztgate_hdr_r
 draft table ztgate_hdr_r_dr
 lock master
 total etag CreatedBy
 authorization master ( instance )
-early numbering
-//etag master <field_name>
+with additional save
 {
   create ( authorization : global );
   update;
   delete;
+  field ( numbering : managed, readonly ) zid;
+
+  // Gate Entry No: user picks it via F4 on create, locked afterwards
+  field ( mandatory : create, readonly : update ) Zgate;
+
+  // Filled from the Gate Register app / number range -> greyed out
+  field ( readonly ) RgpNo, Plant, Vehno, Oname, Drvlicen,
+                     Gateindt, Gateinout, Gateoutdt, Gateoutout;
 
   draft action Edit;
   draft action Activate optimized;
   draft action Discard;
   draft action Resume;
-  draft determine action Prepare;
-  determination setDefaults1 on modify { field Zgate ; create; }
-  determination setClockIn on modify { create; }
-  field ( readonly ) Zgate,gateindt,Gateinout,Gateoutdt,Gateoutout;
+  draft determine action Prepare
+  {
+    validation ValidateStorageLocation;
+    validation ValidateGateEntry;
+    validation ITEM~ValidateDocument;
+  }
+
+  determination fillFromGateEntry on modify { field Zgate; }
+  determination setRgpNo on save { create; }
   validation ValidateStorageLocation on save { field Type; create; update; }
+  validation ValidateGateEntry on save { field Zgate; create; }
 
   association _ADV_itemR { create; }
 
+  side effects
+  {
+    field Zgate affects field Plant, field Vehno, field Oname, field Drvlicen,
+                        field Gateindt, field Gateinout, field Gateoutdt, field Gateoutout,
+                        entity _ADV_itemR;
+  }
+
   mapping for ztgate_hdr_r
   {
-    zid        = zid;
+    zid         = zid;
     zgate       = zgate;
+    RgpNo       = rgpno;
     plant       = plant;
     gateindt    = gateindt;
     gateinout   = gateinout;
@@ -47,67 +181,119 @@ early numbering
     pack        = pack;
     chk         = chk;
     trans       = trans;
-    createdby  = created_by;
+    createdby   = created_by;
     gjahr       = gjahr;
     bukrs       = bukrs;
     Type        = type;
   }
-
 }
 
+//define behavior for ZI_GATEENTRY_itm_R alias ITEM
+//persistent table ztgate_itm_r_n
+//draft table ztgate_itm_r_drn
+//lock dependent by _ADV_HEADr
+//authorization dependent by _ADV_HEADr
+//{
+//  update;
+//  delete;
+//
+//  field ( numbering : managed, readonly ) ItemUuid;
+//
+//  field ( readonly ) CreatedBy, CreatedOn, LastChangedBy, LastChangedOn;
+//
+//  // ---> ADDED: ReturnQty, ReturnDate, and BalanceQty are now strictly Read-Only
+//  field ( readonly ) Zid, Zgate, Uom, BalanceQty, ReturnQty, ReturnDate;
+//
+//  action ( authorization : update ) PostReturn parameter ZD_RETURN_INPUT result [1] $self;
+//
+//  // ---> ADDED: Sets the initial BalanceQty = Quantity when a row is created
+//  determination setInitialBalance on modify { create; field Quantity; }
+//
+//  determination CalculateItemDetails on modify { field Matnr; }
+//  determination setItemZgate on modify { create; }
+//
+//  validation ValidateDocument on save { create; update; }
+//
+//  association _ADV_HEADr;
+//
+//  mapping for ztgate_itm_r_n
+//    {
+//      zid           = zid;
+//      itemuuid      = itemuuid;
+//      matnr         = matnr;
+//      challanno     = challanno;
+//      posnr         = posnr;
+//      mblnr         = mblnr;
+//      zeile         = zeile;
+//      zgate         = zgate;
+//      maktx         = maktx;
+//      charg         = charg;
+//      werks         = werks;
+//      quantity      = quantity;
+//      uom           = uom;
+//      value         = value;
+//      ReturnDate    = return_date;
+//      ReturnQty     = return_qty;
+//      BalanceQty    = balance_qty;
+//      remarks       = remarks;
+//      CreatedBy     = created_by;
+//      CreatedOn     = created_on;
+//      LastChangedBy = last_changed_by;
+//      LastChangedOn = last_changed_on;
+//      gatetype      = gatetype;
+//    }
+//}
 define behavior for ZI_GATEENTRY_itm_R alias ITEM
-//implementation in class zbp_i_gateentry_item unique
-persistent table ztgate_item_r
-draft table ztgate_item_r_dr
+persistent table ztgate_itm_r_n
+draft table ztgate_itm_r_drn
 lock dependent by _ADV_HEADr
 authorization dependent by _ADV_HEADr
 {
   update;
   delete;
 
-  determination CalculateItemDetails on modify { field ChallanNo, mblnr, posnr, zeile; }
-  determination CalculateItemDetails1 on modify { field quantity, returnqty; }
+  field ( numbering : managed, readonly ) ItemUuid;
 
+  field ( readonly ) CreatedBy, CreatedOn, LastChangedBy, LastChangedOn;
 
-//  determination CalculateItemDetails on modify { field ChallanNo, mblnr, zeile; }
-//  determination CalculateItemDetails1 on modify { field quantity, returnqty; }
-  determination setClockOut on modify { create; }
+  // Plant fixed to 1002, Return fields only via Post Return
+  field ( readonly ) Zid, Zgate, Uom, Werks, BalanceQty, ReturnQty, ReturnDate;
 
+  action ( authorization : update ) PostReturn parameter ZD_RETURN_INPUT result [1] $self;
 
+  determination setInitialBalance on modify { create; field Quantity; }
+  determination CalculateItemDetails on modify { field Matnr; }
   determination setItemZgate on modify { create; }
+  determination setItemPlant on modify { create; }
 
-  validation ValidateDocument on save { field ChallanNo, mblnr, posnr, zeile; create; update; }
-
-  field ( readonly ) zid,Zgate;
-  field ( readonly ) maktx, charg, Uom ,balanceqty;
-
-  field ( features : instance ) ReturnDate, returnqty;
+  validation ValidateDocument on save { create; update; }
 
   association _ADV_HEADr;
 
-  mapping for ztgate_item_r
-  {
-    zid              = zid;
-    zgate            = zgate;
-    ChallanNo       = challan_no;
-    posnr           = posnr;
-    mblnr            = mblnr;
-    zeile            = zeile;
-    matnr            = matnr;
-    maktx            = maktx;
-    charg            = charg;
-    werks            = werks;
-    quantity         = quantity;
-    uom              = uom;
-    value            = value;
-    ReturnDate       = return_date;
-    returnqty       = return_qty;
-    balanceqty      = balance_qty;
-    remarks          = remarks;
-    createdby       = created_by;
-    createdon       = created_on;
-    lastchangedby  = last_changed_by;
-    lastchangedon  = last_changed_on;
-
-  }
+  mapping for ztgate_itm_r_n
+    {
+      zid           = zid;
+      itemuuid      = itemuuid;
+      matnr         = matnr;
+      challanno     = challanno;
+      posnr         = posnr;
+      mblnr         = mblnr;
+      zeile         = zeile;
+      zgate         = zgate;
+      maktx         = maktx;
+      charg         = charg;
+      werks         = werks;
+      quantity      = quantity;
+      uom           = uom;
+      value         = value;
+      ReturnDate    = return_date;
+      ReturnQty     = return_qty;
+      BalanceQty    = balance_qty;
+      remarks       = remarks;
+      CreatedBy     = created_by;
+      CreatedOn     = created_on;
+      LastChangedBy = last_changed_by;
+      LastChangedOn = last_changed_on;
+      gatetype      = gatetype;
+    }
 }

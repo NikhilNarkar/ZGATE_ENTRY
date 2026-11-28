@@ -8,27 +8,27 @@
   "generalInformation": {
     "appType": "ui5",
     "catalogId": "SAP_TC_UI5_REPO_UIAD",
-    "targetMappingTitle": "Gate Entry"
+    "targetMappingTitle": "Gate Entry For Purchase (Unloading)"
   },
   "ui5AppDetails": {
     "appId": "zmmgatein"
   },
   "navigation": {
-    "targetMappingId": "UI5R_3A580CA8542CF6FC62AA8A41221CD69E5CB1C051_TM",
-    "semanticObject": "zmm_gate",
-    "action": "display",
+    "targetMappingId": "ZMM_GATEIN_UI5R_TM",
+    "semanticObject": "zmm_gatein",
+    "action": "Display",
     "desktop": true,
     "tablet": true,
     "phone": true
   },
   "tiles": [
     {
-      "id": "UI5R_3A580CA8542CF6FC62AA8A41221CD69E5CB1C051_AL",
+      "id": "ZMM_GATEIN_UI5R_AL",
       "tileType": "static",
       "isDefault": true,
       "standard": {
-        "title": "Gate Entry",
-        "icon": "sap-icon://shipping-status"
+        "title": "Gate Entry For Purchase (Unloading)",
+        "icon": "sap-icon://journey-depart"
       }
     }
   ]

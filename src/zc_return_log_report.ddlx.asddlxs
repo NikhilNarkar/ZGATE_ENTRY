@@ -1,0 +1,93 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'Return Log',
+  typeNamePlural: 'Return Logs',
+  typeImageUrl: 'sap-icon://shipping-status',
+  title: { value: 'GateEntryNo' },
+  description: { value: 'MaterialDescription' }
+}
+annotate view ZC_RETURN_LOG_REPORT with
+{
+
+  @UI.facet: [{ id : 'GateEntryNo',
+   purpose: #STANDARD,
+   type: #IDENTIFICATION_REFERENCE,
+   label: 'Return Details',
+   position: 10 }]
+  
+  @UI.hidden: true
+  LogUuid;
+
+  @UI.hidden: true
+  ItemUuid;
+  
+    @UI.selectionField: [{ position: 5 }]
+  @UI.lineItem:       [{ position: 5, label: 'RGP/NRGP No' }]
+  @UI.identification: [{ position: 5, label: 'RGP/NRGP No' }]
+  @EndUserText.label: 'RGP/NRGP No'
+  R_NRGPno;
+
+  @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem:       [{ position: 10, label: 'Gate Entry No' }]
+  @UI.identification: [{ position: 10, label: 'Gate Entry No' }]
+  @EndUserText.label: 'Gate Entry No'
+  GateEntryNo;
+
+  @UI.lineItem:       [{ position: 20, label: 'Material' }]
+  @UI.identification: [{ position: 20, label: 'Material' }]
+  Material;
+  
+  @UI.lineItem:       [{ position: 25, label: 'Plant' }]
+  @UI.identification: [{ position: 25, label: 'Plant' }]
+  @UI.selectionField: [{ position: 30 }]
+  HeaderPlant;
+
+  @UI.selectionField: [{ position: 60 }]
+  @UI.lineItem:       [{ position: 60, label: 'Return Date' }]
+  @UI.identification: [{ position: 60, label: 'Return Date' }]
+  @EndUserText.label: 'Return Date'
+  @Consumption.filter            : { selectionType: #INTERVAL }
+  LogReturnDate;
+
+  @UI.selectionField: [{ position: 40 }]
+  @UI.lineItem:       [{ position: 110, label: 'Gate Type' }]
+  @UI.identification: [{ position: 110, label: 'Gate Type' }]
+  @EndUserText.label: 'Gate Type'
+  GateType;
+  
+  @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem:       [{ position: 30, label: 'Material Description' }]
+  @UI.identification: [{ position: 30, label: 'Material Description' }]
+  @EndUserText.label: 'Material Description'
+  MaterialDescription;
+
+  @UI.lineItem:       [{ position: 40, label: 'Returned Qty' }]
+  @UI.identification: [{ position: 40, label: 'Returned Qty' }]
+  LogReturnQty;
+
+  @UI.lineItem:       [{ position: 70, label: 'Return Time' }]
+  @UI.identification: [{ position: 70, label: 'Return Time' }]
+  LogReturnTime;
+
+  @UI.lineItem:       [{ position: 80, label: 'Original Total Qty' }]
+  @UI.identification: [{ position: 80, label: 'Original Total Qty' }]
+  TotalQuantity;
+
+  @UI.lineItem:       [{ position: 90, label: 'Current Balance' }]
+  @UI.identification: [{ position: 90, label: 'Current Balance' }]
+  CurrentBalanceQty;
+
+  @UI.lineItem:       [{ position: 100, label: 'Processed By' }]
+  @UI.identification: [{ position: 100, label: 'Processed By' }]
+  LogCreatedBy;
+
+  @UI.hidden: true
+  Uom;
+  
+  @UI.lineItem:       [{ position: 50, label: 'Gate In Date' }]
+  @UI.identification: [{ position: 50, label: 'Gate In Date' }]
+  @UI.selectionField: [{ position: 50 }]
+  @EndUserText.label: 'Gate In Date'
+  @Consumption.filter            : { selectionType: #INTERVAL }
+  GateInDate;
+}

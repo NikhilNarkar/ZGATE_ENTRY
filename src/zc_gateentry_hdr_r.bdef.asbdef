@@ -22,6 +22,7 @@ define behavior for ZC_GATEENTRY_itm_R //alias ADV_item //alias <alias_name>
 
   use update;
   use delete;
+    use action PostReturn;
 
   use association _ADV_HEADr;
 

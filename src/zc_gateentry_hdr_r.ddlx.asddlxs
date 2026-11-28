@@ -38,6 +38,13 @@ annotate entity ZC_GATEENTRY_hdr_R
   /* =========================
      GATE NO
      ========================= */
+     
+       @UI: {
+    lineItem:[{ position: 5, label: 'RGP/NRGP No' }],
+    identification:[{ position: 5, label: 'RGP/NRGP No' }],
+    selectionField:[{ position: 5 }]
+  }
+  RgpNo;
 
   @UI: {
     lineItem:[{ position: 10, label: 'Gate No' }],
@@ -124,10 +131,16 @@ annotate entity ZC_GATEENTRY_hdr_R
   /* =========================
      BILL & REMARKS
      ========================= */
+//  @UI: {
+//    lineItem:[{ position: 100, label: 'Bill No' }],
+//    identification:[{ position: 100, label: 'Bill/Challan' }]
+//  }
+//  Bill;
   @UI: {
-    lineItem:[{ position: 100, label: 'Bill No' }],
+    lineItem:[{ position: 100, label: 'Bill/Challan' }],
     identification:[{ position: 100, label: 'Bill/Challan' }]
   }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'ZI_BILLDOC_GE_VH', element: 'BillingDocument' } }]
   Bill;
 
   @UI: {
@@ -177,8 +190,8 @@ annotate entity ZC_GATEENTRY_hdr_R
   @UI: {
   lineItem:[{ position: 120, label: 'Document' }],
   identification:[{ position: 120, label: 'Document' }]
-  }
-  mblnr;
+  } 
+  mblnr; 
   
   @UI: {
   lineItem:[{ position: 130, label: 'Gate Type' }],
@@ -188,13 +201,24 @@ annotate entity ZC_GATEENTRY_hdr_R
 //    @ObjectModel.text.element: ['Type'] // Shows "Active" instead of "A"     StatusField,
   Type;
   
-   @UI: {
+//   @UI: {
+//    lineItem:[{ position: 140, label: 'Transporter' }],
+//    identification:[{ position: 140, label: 'Transporter' }]
+//  }
+//  @Consumption.valueHelpDefinition: [{
+//    entity: { name: 'ZI_Transporter_VH', element: 'Supplier' }
+//  }]
+//  trans;
+
+  @UI: {
     lineItem:[{ position: 140, label: 'Transporter' }],
-    identification:[{ position: 140, label: 'Transporter' }]
+    identification:[{ position: 140, label: 'Transporter' }],
+    textArrangement: #TEXT_FIRST
   }
-  @Consumption.valueHelpDefinition: [{
-    entity: { name: 'ZI_Transporter_VH', element: 'Supplier' }
-  }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'ZI_SUPPLIER_VH', element: 'Supplier' } }]
   trans;
+
+  @UI.hidden: true
+  TransporterName;
     
 }

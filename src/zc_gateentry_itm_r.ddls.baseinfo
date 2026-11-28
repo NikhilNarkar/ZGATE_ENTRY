@@ -3,6 +3,7 @@
 {
 "FROM":
 [
+"I_PLANT",
 "ZI_GATEENTRY_ITM_R"
 ],
 "ASSOCIATED":

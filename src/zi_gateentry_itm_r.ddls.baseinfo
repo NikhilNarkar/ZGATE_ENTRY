@@ -3,10 +3,11 @@
 {
 "FROM":
 [
-"ZTGATE_ITEM_R"
+"ZTGATE_ITM_R_N"
 ],
 "ASSOCIATED":
 [
+"I_PLANT",
 "ZI_GATEENTRY_HDR_R"
 ],
 "BASE":
