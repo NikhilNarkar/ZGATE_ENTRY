@@ -1,85 +1,6 @@
-//managed implementation in class zbp_i_gateentry_hdr unique;
-//strict ( 2 );
-//with draft;
-//
-//define behavior for ZI_GATEENTRY_hdr alias HDR
-//persistent table ztgate_hdr
-//draft table ztgate_hdr_sd
-//lock master
-//total etag created_by
-//authorization master ( instance )
-//etag master created_by
-//{
-//  create ( authorization : global );
-//  update ( features : instance );
-//  delete;
-//
-//  field ( numbering : managed, readonly ) zid;
-//
-////  " Plant is fixed (1002) and Net is calculated
-//  field ( readonly ) Zgate, Plant, Gateindt, Gateinout, Gateoutout, Net, mblnr;
-//
-////  " New entry  : Gross editable, Tare read-only
-////  " Edit entry : Tare editable,  Gross read-only
-//  field ( features : instance ) Gross, Tare;
-//
-//  draft action Edit;
-//  draft action Activate optimized;
-//  draft action Discard;
-//  draft action Resume;
-//  draft determine action Prepare;
-//
-//  action ( features : instance ) FetchT result [1] $self;
-//  action ZPRINT result [1] $self;
-//
-//  determination setDefaults on modify { create; }
-//  determination calculateNetWeight on modify { field Gross, Tare; }
-//  determination setGateInDateTime on modify { create; }
-//  determination setGateOutDateTime on save { create; field Tare; }
-//  determination setGateNo on save { create; }
-//
-//  action ( features : instance ) CreateGrn result [1] $self;
-//  action ref result [1] $self;
-//
-//  mapping for ztgate_hdr
-//    {
-//      zid         = zid;
-//      Zgate       = zgate;
-//      Plant       = plant;
-//      ebeln       = ebeln;
-//      Gateindt    = gateindt;
-//      Gateinout   = gateinout;
-//      Gateoutdt   = gateoutdt;
-//      Gateoutout  = gateoutout;
-//      Vehno       = vehno;
-//      Oname       = oname;
-//      Drvlicen    = drvlicen;
-//      Remark      = remark;
-//      Bill        = bill;
-//      Tare        = tare;
-//      Gross       = gross;
-//      Net         = net;
-//      pack        = pack;
-//      Chk         = chk;
-//      mblnr       = mblnr;
-//      gjahr       = gjahr;
-//      bukrs       = bukrs;
-//      created_by  = created_by;
-//      trans       = trans;
-//      party       = party;
-//      vehicletype = vehicletype;
-//      netwtbypass = netwtbypass;
-//      container   = container;
-//      base64      = base64;
-//    }
-//}
-
-
-
 managed implementation in class zbp_i_gateentry_hdr unique;
 strict ( 2 );
 with draft;
-
 define behavior for ZI_GATEENTRY_hdr alias HDR
 persistent table ztgate_hdr
 draft table ztgate_hdr_sd
@@ -91,42 +12,37 @@ etag master created_by
   create ( authorization : global );
   update ( features : instance );
   delete;
-
   field ( numbering : managed, readonly ) zid;
-
-//  " Plant fixed, Net calculated, Transporter comes from PO supplier -> read-only
+//
   field ( readonly ) Zgate, Plant, Gateindt, Gateinout, Gateoutout, Net, mblnr, trans;
-
-//  " New entry  : Gross editable, Tare read-only
-//  " Edit entry : Tare editable,  Gross read-only
-  field ( features : instance ) Gross, Tare;
-
+//
+//
+//  field ( features : instance ) Gross, Tare;
   draft action Edit;
   draft action Activate optimized;
   draft action Discard;
   draft action Resume;
   draft determine action Prepare;
-
   action ( features : instance ) FetchT result [1] $self;
   action ZPRINT result [1] $self;
-
   determination setDefaults on modify { create; }
   determination calculateNetWeight on modify { field Gross, Tare; }
   determination setGateInDateTime on modify { create; }
   determination setTransporter on modify { field ebeln; }
-  determination setGateOutDateTime on save { create; field Tare; }
+//  determination setGateOutDateTime on save { create; field Tare; }
+ determination setGateOutDateTime on save
+  { create;
+    field ebeln, Vehno, Oname, Drvlicen, Remark, Bill, Gross, Tare,
+          pack, Chk, party, vehicletype, netwtbypass, container, base64; }
   determination setGateNo on save { create; }
-
   action ( features : instance ) CreateGrn result [1] $self;
   action ref result [1] $self;
-
   side effects
   {
     field ebeln affects field trans;
     field Gross affects field Net;
     field Tare  affects field Net;
   }
-
   mapping for ztgate_hdr
     {
       zid         = zid;
@@ -157,5 +73,4 @@ etag master created_by
       netwtbypass = netwtbypass;
       container   = container;
       base64      = base64;
-    }
-}
+    }}
